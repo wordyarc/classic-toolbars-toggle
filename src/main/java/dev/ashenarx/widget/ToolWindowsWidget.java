@@ -59,20 +59,20 @@ import java.util.List;
  * @author Konstantin Bulenkov
  */
 public final class ToolWindowsWidget implements IconLikeCustomStatusBarWidget, Disposable, UISettingsListener {
-  public static final String WIDGET_ID = "ToolWindowBarsToggle";
-
   private static final Icon TB_SHOWN = IconLoader.getIcon("/icons/tbShown.svg", ToolWindowsWidget.class);
   private static final Icon TB_HIDDEN = IconLoader.getIcon("/icons/tbHidden.svg", ToolWindowsWidget.class);
 
   private final LazyInitializer.LazyValue<JLabel> myComponent;
   private final Alarm myAlarm;
   private final Project myProject;
+  private final String myWidgetId;
   private JBPopup popup;
   private boolean wasExited = false;
   private volatile boolean disposed = false;
 
-  public ToolWindowsWidget(@NotNull Project project) {
+  public ToolWindowsWidget(@NotNull Project project, @NotNull String widgetId) {
     myProject = project;
+    myWidgetId = widgetId;
 
     myComponent = LazyInitializer.create(() -> {
       var result = new JLabel();
@@ -263,7 +263,7 @@ public final class ToolWindowsWidget implements IconLikeCustomStatusBarWidget, D
 
   @Override
   public @NotNull String ID() {
-    return WIDGET_ID;
+    return myWidgetId;
   }
 
   @Override

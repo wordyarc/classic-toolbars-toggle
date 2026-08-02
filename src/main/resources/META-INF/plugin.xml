@@ -13,8 +13,30 @@
     <resource-bundle>messages.ToolWindowBarsBundle</resource-bundle>
 
     <extensions defaultExtensionNs="com.intellij">
+        <applicationConfigurable id="dev.ashenarx.tool.window.bars.toggle.settings"
+                                 groupId="tools"
+                                 instance="dev.ashenarx.ToolWindowBarsConfigurable"/>
+
+        <statusBarWidgetFactory id="ToolWindowBarsToggle.First"
+                                implementation="dev.ashenarx.ToolWindowBarsFirstWidgetFactory"
+                                order="first"/>
+        <statusBarWidgetFactory id="ToolWindowBarsToggle.BeforePosition"
+                                implementation="dev.ashenarx.ToolWindowBarsBeforePositionWidgetFactory"
+                                order="before Position"/>
+        <statusBarWidgetFactory id="ToolWindowBarsToggle.BeforeLineSeparator"
+                                implementation="dev.ashenarx.ToolWindowBarsBeforeLineSeparatorWidgetFactory"
+                                order="before LineSeparator"/>
+        <statusBarWidgetFactory id="ToolWindowBarsToggle.BeforeEncoding"
+                                implementation="dev.ashenarx.ToolWindowBarsBeforeEncodingWidgetFactory"
+                                order="before Encoding"/>
+        <statusBarWidgetFactory id="ToolWindowBarsToggle.BeforePowerSave"
+                                implementation="dev.ashenarx.ToolWindowBarsBeforePowerSaveWidgetFactory"
+                                order="before PowerSaveMode"/>
+        <statusBarWidgetFactory id="ToolWindowBarsToggle.BeforeNotifications"
+                                implementation="dev.ashenarx.ToolWindowBarsBeforeNotificationsWidgetFactory"
+                                order="before Notifications"/>
         <statusBarWidgetFactory id="ToolWindowBarsToggle"
                                 implementation="dev.ashenarx.ToolWindowBarsWidgetFactory"
-                                order="before Notifications"/>
+                                order="last"/>
     </extensions>
 </idea-plugin>
