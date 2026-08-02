@@ -76,6 +76,7 @@ public final class ToolWindowsWidget implements CustomStatusBarWidget, Disposabl
 
     myComponent = LazyInitializer.create(() -> {
       var result = new JLabel();
+      result.setBorder(JBUI.Borders.empty(0, 0, 0, 8));
       BaseButtonBehavior behavior = new BaseButtonBehavior(result, TimedDeadzone.NULL, null) {
         @Override
         protected void execute(MouseEvent e) {
