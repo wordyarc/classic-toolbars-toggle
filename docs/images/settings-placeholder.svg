@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360">
+  <rect width="640" height="360" rx="12" fill="#F2F3F5"/>
+  <rect x="48" y="48" width="544" height="264" rx="8" fill="#FFFFFF" stroke="#D1D3D8" stroke-width="2"/>
+  <rect x="108" y="132" width="424" height="96" rx="6" fill="#E7E8EB"/>
+  <text x="320" y="174" fill="#6C707E" font-family="Arial, sans-serif" font-size="16" text-anchor="middle">Widget position settings screenshot</text>
+  <text x="320" y="198" fill="#8C8F97" font-family="Arial, sans-serif" font-size="13" text-anchor="middle">Placeholder</text>
+</svg>

@@ -29,11 +29,47 @@ dependencies {
     }
 }
 
+tasks.jar {
+    from("LICENSE") {
+        into("META-INF")
+    }
+}
+
 intellijPlatform {
     pluginConfiguration {
         ideaVersion {
             sinceBuild = providers.gradleProperty("pluginSinceBuild")
             untilBuild = providers.gradleProperty("pluginUntilBuild")
+        }
+
+        changeNotes = providers.fileContents(layout.projectDirectory.file("CHANGELOG.md"))
+            .asText
+            .map { changelog ->
+                changelog.lineSequence()
+                    .dropWhile { !it.startsWith("## ") }
+                    .drop(1)
+                    .takeWhile { !it.startsWith("## ") }
+                    .map(String::trim)
+                    .filter { it.startsWith("- ") }
+                    .joinToString(separator = "", prefix = "<ul>", postfix = "</ul>") {
+                        "<li>${it.removePrefix("- ")}</li>"
+                    }
+            }
+    }
+
+    signing {
+        certificateChain = providers.environmentVariable("CERTIFICATE_CHAIN")
+        privateKey = providers.environmentVariable("PRIVATE_KEY")
+        password = providers.environmentVariable("PRIVATE_KEY_PASSWORD")
+    }
+
+    publishing {
+        token = providers.environmentVariable("PUBLISH_TOKEN")
+    }
+
+    pluginVerification {
+        ides {
+            recommended()
         }
     }
 }

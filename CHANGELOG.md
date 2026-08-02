@@ -1,5 +1,11 @@
-<!-- Keep a Changelog guide -> https://keepachangelog.com -->
+# Changelog
 
-# Classic Toolbars Toggle Changelog
+The topmost section is published as the plugin's change notes.
 
-## [Unreleased]
+## 1.0.0
+
+- Initial release.
+- Click the status bar widget to show or hide both Tool Window bars in the New UI.
+- Hover over the widget to list and activate available Tool Windows.
+- The widget follows Tool Window bar visibility changes made elsewhere in the IDE.
+- The widget position can be changed under <b>Settings | Tools | Classic Toolbars Toggle</b>.

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360">
+  <rect width="640" height="360" rx="12" fill="#F2F3F5"/>
+  <rect x="48" y="48" width="544" height="264" rx="8" fill="#FFFFFF" stroke="#D1D3D8" stroke-width="2"/>
+  <path d="M260 154h120v52H260z" fill="#E7E8EB"/>
+  <path d="M274 166h32v32h-32v-32zm4 4v24h24v-24h-24zM270 174v28h28v4h-32v-32h4z" fill="#6C707E" fill-rule="evenodd"/>
+  <text x="320" y="236" fill="#6C707E" font-family="Arial, sans-serif" font-size="16" text-anchor="middle">Widget and popup screenshot</text>
+  <text x="320" y="258" fill="#8C8F97" font-family="Arial, sans-serif" font-size="13" text-anchor="middle">Placeholder</text>
+</svg>

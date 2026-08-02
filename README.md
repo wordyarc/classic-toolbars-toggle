@@ -1,38 +1,38 @@
-# Classic Toolbars Toggle
+<p align="center">
+  <img src="docs/images/logo.svg" width="112" height="112" alt="Classic Toolbars Toggle logo">
+</p>
 
-An IntelliJ Platform plugin that brings back the classic **Tool Windows** toggle in the New UI:
-a single control that shows or hides the Tool Window bars, mirroring the behavior of the legacy
-`ToolWindowsWidget`.
+<h1 align="center">Classic Toolbars Toggle</h1>
 
-The plugin does not create new Tool Windows or replace the side panels — it only restores the
-control over their visibility.
+<p align="center">
+  Show or hide both Tool Window bars from the status bar in the New UI.
+</p>
 
-See [AGENTS.md](./AGENTS.md) for the design notes and platform research behind the implementation.
+---
+
+Classic Toolbars Toggle restores the Tool Window bars control that was available in the classic IntelliJ IDEA UI.
+
+Click the status bar widget to show or hide both bars. Hover over it to open a list of available Tool Windows, then
+select one to activate it. The icon and tooltip stay in sync when the setting is changed elsewhere in the IDE.
+
+## Screenshots
+
+![The status bar widget and Tool Windows popup](docs/images/widget-placeholder.svg)
+
+![Widget position settings](docs/images/settings-placeholder.svg)
+
+## Configuration
+
+Open **Settings | Tools | Classic Toolbars Toggle** to place the widget at one of the supported positions in the
+status bar widget area.
+
+The plugin restores only the control. It does not create Tool Windows, replace the side panels, or switch the IDE to
+the classic UI.
 
 ## Requirements
 
-- Kotlin 2.4.10
-- JDK 25
-- IntelliJ Platform 2026.2
+- IntelliJ IDEA 2026.2 with the New UI.
 
-## Building
+## License
 
-```bash
-./gradlew build
-```
-
-## Running
-
-Use the predefined *Run/Debug configurations* in the `.run` directory, or run the Gradle tasks
-directly:
-
-| Task                    | Description                                              |
-|-------------------------|---------------------------------------------------------|
-| `./gradlew runIde`      | Launches a sandbox IDE with the plugin installed.       |
-| `./gradlew check`       | Runs the test suite.                                    |
-| `./gradlew verifyPlugin`| Checks plugin compatibility against the target IDE.     |
-
-## Useful links
-
-- [IntelliJ Platform SDK](https://plugins.jetbrains.com/docs/intellij)
-- [IntelliJ Platform Gradle Plugin](https://plugins.jetbrains.com/docs/intellij/tools-intellij-platform-gradle-plugin.html)
+[Apache License 2.0](LICENSE)

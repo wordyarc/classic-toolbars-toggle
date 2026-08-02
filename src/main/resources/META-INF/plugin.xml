@@ -1,12 +1,31 @@
 <idea-plugin>
     <id>dev.ashenarx.classic.toolbars.toggle</id>
     <name>Classic Toolbars Toggle</name>
-    <vendor email="ashenarx@gmail.com">ashenarx</vendor>
+    <vendor email="ashenarx@gmail.com" url="https://github.com/WordyArc">ashenarx</vendor>
 
     <description><![CDATA[
-        Brings back the classic Tool Windows toggle in the New UI: a single control that shows or hides
-        the Tool Window bars, mirroring the behavior of the legacy <code>ToolWindowsWidget</code>.
-        ]]></description>
+        Show or hide both Tool Window bars from the status bar in the New UI.<br/>
+        <br/>
+        Classic Toolbars Toggle restores the Tool Window bars control that was available in the classic
+        IntelliJ IDEA UI.<br/>
+        <br/>
+        <ul>
+            <li>Click the widget to show or hide both Tool Window bars.</li>
+            <li>Hover over it to list available Tool Windows, then select one to activate it.</li>
+            <li>The icon and tooltip follow visibility changes made elsewhere in the IDE.</li>
+        </ul>
+        The widget position can be changed under
+        <b>Settings | Tools | Classic Toolbars Toggle</b>.<br/>
+        <br/>
+        The plugin restores only the control. It does not create Tool Windows, replace the side panels,
+        or switch the IDE to the classic UI.<br/>
+        <br/>
+        <img src="https://raw.githubusercontent.com/WordyArc/classic-toolbars-toggle/master/docs/images/widget-placeholder.svg"
+             alt="The status bar widget and Tool Windows popup" width="640"/><br/>
+        <br/>
+        <img src="https://raw.githubusercontent.com/WordyArc/classic-toolbars-toggle/master/docs/images/settings-placeholder.svg"
+             alt="Widget position settings" width="640"/>
+    ]]></description>
 
     <depends>com.intellij.modules.platform</depends>
 
