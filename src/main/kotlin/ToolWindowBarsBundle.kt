@@ -7,7 +7,7 @@ import java.util.function.Supplier
 
 private const val BUNDLE = "messages.ToolWindowBarsBundle"
 
-internal object ToolWindowBarsBundle {
+object ToolWindowBarsBundle {
     private val instance = DynamicBundle(ToolWindowBarsBundle::class.java, BUNDLE)
 
     @JvmStatic

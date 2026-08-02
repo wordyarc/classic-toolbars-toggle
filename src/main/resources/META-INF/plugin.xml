@@ -11,4 +11,8 @@
     <depends>com.intellij.modules.platform</depends>
 
     <resource-bundle>messages.ToolWindowBarsBundle</resource-bundle>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <postStartupActivity implementation="dev.ashenarx.ToolWindowBarsStartupActivity"/>
+    </extensions>
 </idea-plugin>
