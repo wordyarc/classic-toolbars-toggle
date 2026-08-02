@@ -12,7 +12,6 @@
         <ul>
             <li>Click the widget to show or hide both Tool Window bars.</li>
             <li>Hover over it to list available Tool Windows, then select one to activate it.</li>
-            <li>The icon and tooltip follow visibility changes made elsewhere in the IDE.</li>
         </ul>
         The widget position can be changed under
         <b>Settings | Tools | Classic Toolbars Toggle</b>.<br/>

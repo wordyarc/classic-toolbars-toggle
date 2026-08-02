@@ -13,7 +13,7 @@
 Classic Toolbars Toggle restores the Tool Window bars control that was available in the classic IntelliJ IDEA UI.
 
 Click the status bar widget to show or hide both bars. Hover over it to open a list of available Tool Windows, then
-select one to activate it. The icon and tooltip stay in sync when the setting is changed elsewhere in the IDE.
+select one to activate it.
 
 ## Screenshots
 
