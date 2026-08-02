@@ -1,6 +1,6 @@
 <idea-plugin>
-    <id>dev.ashenarx.tool.window.bars.toggle</id>
-    <name>Tool Window Bars Toggle</name>
+    <id>dev.ashenarx.classic.toolbars.toggle</id>
+    <name>Classic Toolbars Toggle</name>
     <vendor email="ashenarx@gmail.com">ashenarx</vendor>
 
     <description><![CDATA[
@@ -10,33 +10,33 @@
 
     <depends>com.intellij.modules.platform</depends>
 
-    <resource-bundle>messages.ToolWindowBarsBundle</resource-bundle>
+    <resource-bundle>messages.ClassicToolbarsToggleBundle</resource-bundle>
 
     <extensions defaultExtensionNs="com.intellij">
-        <applicationConfigurable id="dev.ashenarx.tool.window.bars.toggle.settings"
+        <applicationConfigurable id="dev.ashenarx.classic.toolbars.toggle.settings"
                                  groupId="tools"
-                                 instance="dev.ashenarx.ToolWindowBarsConfigurable"/>
+                                 instance="dev.ashenarx.classic.toolbars.toggle.ui.ClassicToolbarsToggleConfigurable"/>
 
-        <statusBarWidgetFactory id="ToolWindowBarsToggle.First"
-                                implementation="dev.ashenarx.ToolWindowBarsFirstWidgetFactory"
+        <statusBarWidgetFactory id="ClassicToolbarsToggle.First"
+                                implementation="dev.ashenarx.classic.toolbars.toggle.widget.ToolWindowBarsFirstWidgetFactory"
                                 order="first"/>
-        <statusBarWidgetFactory id="ToolWindowBarsToggle.BeforePosition"
-                                implementation="dev.ashenarx.ToolWindowBarsBeforePositionWidgetFactory"
+        <statusBarWidgetFactory id="ClassicToolbarsToggle.BeforePosition"
+                                implementation="dev.ashenarx.classic.toolbars.toggle.widget.ToolWindowBarsBeforePositionWidgetFactory"
                                 order="before Position"/>
-        <statusBarWidgetFactory id="ToolWindowBarsToggle.BeforeLineSeparator"
-                                implementation="dev.ashenarx.ToolWindowBarsBeforeLineSeparatorWidgetFactory"
+        <statusBarWidgetFactory id="ClassicToolbarsToggle.BeforeLineSeparator"
+                                implementation="dev.ashenarx.classic.toolbars.toggle.widget.ToolWindowBarsBeforeLineSeparatorWidgetFactory"
                                 order="before LineSeparator"/>
-        <statusBarWidgetFactory id="ToolWindowBarsToggle.BeforeEncoding"
-                                implementation="dev.ashenarx.ToolWindowBarsBeforeEncodingWidgetFactory"
+        <statusBarWidgetFactory id="ClassicToolbarsToggle.BeforeEncoding"
+                                implementation="dev.ashenarx.classic.toolbars.toggle.widget.ToolWindowBarsBeforeEncodingWidgetFactory"
                                 order="before Encoding"/>
-        <statusBarWidgetFactory id="ToolWindowBarsToggle.BeforePowerSave"
-                                implementation="dev.ashenarx.ToolWindowBarsBeforePowerSaveWidgetFactory"
+        <statusBarWidgetFactory id="ClassicToolbarsToggle.BeforePowerSave"
+                                implementation="dev.ashenarx.classic.toolbars.toggle.widget.ToolWindowBarsBeforePowerSaveWidgetFactory"
                                 order="before PowerSaveMode"/>
-        <statusBarWidgetFactory id="ToolWindowBarsToggle.BeforeNotifications"
-                                implementation="dev.ashenarx.ToolWindowBarsBeforeNotificationsWidgetFactory"
+        <statusBarWidgetFactory id="ClassicToolbarsToggle.BeforeNotifications"
+                                implementation="dev.ashenarx.classic.toolbars.toggle.widget.ToolWindowBarsBeforeNotificationsWidgetFactory"
                                 order="before Notifications"/>
-        <statusBarWidgetFactory id="ToolWindowBarsToggle"
-                                implementation="dev.ashenarx.ToolWindowBarsWidgetFactory"
+        <statusBarWidgetFactory id="ClassicToolbarsToggle"
+                                implementation="dev.ashenarx.classic.toolbars.toggle.widget.ToolWindowBarsWidgetFactory"
                                 order="last"/>
     </extensions>
 </idea-plugin>

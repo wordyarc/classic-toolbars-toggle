@@ -1,4 +1,4 @@
-# Tool Window Bars Toggle
+# Classic Toolbars Toggle
 
 An IntelliJ Platform plugin that brings back the classic **Tool Windows** toggle in the New UI:
 a single control that shows or hides the Tool Window bars, mirroring the behavior of the legacy

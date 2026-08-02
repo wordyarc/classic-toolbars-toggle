@@ -1,14 +1,14 @@
-package dev.ashenarx
+package dev.ashenarx.classic.toolbars.toggle
 
 import com.intellij.DynamicBundle
 import org.jetbrains.annotations.Nls
 import org.jetbrains.annotations.PropertyKey
 import java.util.function.Supplier
 
-private const val BUNDLE = "messages.ToolWindowBarsBundle"
+private const val BUNDLE = "messages.ClassicToolbarsToggleBundle"
 
-object ToolWindowBarsBundle {
-    private val instance = DynamicBundle(ToolWindowBarsBundle::class.java, BUNDLE)
+object ClassicToolbarsToggleBundle {
+    private val instance = DynamicBundle(ClassicToolbarsToggleBundle::class.java, BUNDLE)
 
     @JvmStatic
     fun message(key: @PropertyKey(resourceBundle = BUNDLE) String, vararg params: Any?): @Nls String {

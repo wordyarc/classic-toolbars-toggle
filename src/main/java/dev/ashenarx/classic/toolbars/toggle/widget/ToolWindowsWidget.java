@@ -1,5 +1,5 @@
 // Copyright 2000-2023 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license.
-package dev.ashenarx.widget;
+package dev.ashenarx.classic.toolbars.toggle.widget;
 
 import com.intellij.ide.DataManager;
 import com.intellij.ide.IdeEventQueue;
@@ -33,7 +33,7 @@ import com.intellij.util.ui.FocusUtil;
 import com.intellij.util.ui.JBUI;
 import com.intellij.util.ui.TimedDeadzone;
 import com.intellij.util.ui.UIUtil;
-import dev.ashenarx.ToolWindowBarsBundle;
+import dev.ashenarx.classic.toolbars.toggle.ClassicToolbarsToggleBundle;
 import org.jetbrains.annotations.NotNull;
 
 import javax.swing.Icon;
@@ -233,7 +233,7 @@ public final class ToolWindowsWidget implements IconLikeCustomStatusBarWidget, D
         changes = true;
       }
 
-      String tooltip = ToolWindowBarsBundle.message(barsHidden ? "widget.tooltip.show" : "widget.tooltip.hide");
+      String tooltip = ClassicToolbarsToggleBundle.message(barsHidden ? "widget.tooltip.show" : "widget.tooltip.hide");
       if (!tooltip.equals(myComponent.getToolTipText())) {
         myComponent.setToolTipText(tooltip);
         changes = true;
