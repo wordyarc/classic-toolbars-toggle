@@ -13,6 +13,8 @@
     <resource-bundle>messages.ToolWindowBarsBundle</resource-bundle>
 
     <extensions defaultExtensionNs="com.intellij">
-        <postStartupActivity implementation="dev.ashenarx.ToolWindowBarsStartupActivity"/>
+        <statusBarWidgetFactory id="ToolWindowBarsToggle"
+                                implementation="dev.ashenarx.ToolWindowBarsWidgetFactory"
+                                order="before Notifications"/>
     </extensions>
 </idea-plugin>

@@ -20,8 +20,7 @@ import com.intellij.openapi.util.Disposer;
 import com.intellij.openapi.util.IconLoader;
 import com.intellij.openapi.util.SystemInfo;
 import com.intellij.openapi.util.text.StringUtil;
-import com.intellij.openapi.wm.CustomStatusBarWidget;
-import com.intellij.openapi.wm.StatusBar;
+import com.intellij.openapi.wm.IconLikeCustomStatusBarWidget;
 import com.intellij.openapi.wm.ToolWindow;
 import com.intellij.openapi.wm.ToolWindowManager;
 import com.intellij.ui.awt.RelativePoint;
@@ -59,24 +58,24 @@ import java.util.List;
  *
  * @author Konstantin Bulenkov
  */
-public final class ToolWindowsWidget implements CustomStatusBarWidget, Disposable, UISettingsListener {
-  public static final String WIDGET_ID = "ToolWindows Widget";
+public final class ToolWindowsWidget implements IconLikeCustomStatusBarWidget, Disposable, UISettingsListener {
+  public static final String WIDGET_ID = "ToolWindowBarsToggle";
 
   private static final Icon TB_SHOWN = IconLoader.getIcon("/icons/tbShown.svg", ToolWindowsWidget.class);
   private static final Icon TB_HIDDEN = IconLoader.getIcon("/icons/tbHidden.svg", ToolWindowsWidget.class);
 
   private final LazyInitializer.LazyValue<JLabel> myComponent;
   private final Alarm myAlarm;
-  private final StatusBar myStatusBar;
+  private final Project myProject;
   private JBPopup popup;
   private boolean wasExited = false;
+  private volatile boolean disposed = false;
 
-  public ToolWindowsWidget(@NotNull Disposable parent, StatusBar statusBar) {
-    myStatusBar = statusBar;
+  public ToolWindowsWidget(@NotNull Project project) {
+    myProject = project;
 
     myComponent = LazyInitializer.create(() -> {
       var result = new JLabel();
-      result.setBorder(JBUI.Borders.empty(0, 0, 0, 8));
       BaseButtonBehavior behavior = new BaseButtonBehavior(result, TimedDeadzone.NULL, null) {
         @Override
         protected void execute(MouseEvent e) {
@@ -93,15 +92,13 @@ public final class ToolWindowsWidget implements CustomStatusBarWidget, Disposabl
         dispatchMouseEvent((MouseEvent)e);
       }
       return false;
-    }, parent);
+    }, this);
 
     ApplicationManager.getApplication().getMessageBus().connect(this).subscribe(UISettingsListener.TOPIC, this);
     FocusUtil.addFocusOwnerListener(this, _ -> {
       updateIcon();
     });
-    myAlarm = new Alarm(parent);
-
-    updateIcon();
+    myAlarm = new Alarm(this);
   }
 
   private void dispatchMouseEvent(MouseEvent e) {
@@ -204,7 +201,12 @@ public final class ToolWindowsWidget implements CustomStatusBarWidget, Disposabl
 
   @Override
   public void uiSettingsChanged(@NotNull UISettings uiSettings) {
-    updateIcon();
+    if (SwingUtilities.isEventDispatchThread()) {
+      updateIcon();
+    }
+    else {
+      ApplicationManager.getApplication().invokeLater(this::updateIcon, ignored -> disposed);
+    }
   }
 
   private void performAction() {
@@ -249,12 +251,14 @@ public final class ToolWindowsWidget implements CustomStatusBarWidget, Disposabl
   }
 
   private boolean isActive() {
-    return myStatusBar.getProject() != null;
+    return !disposed && !myProject.isDisposed();
   }
 
   @Override
   public JComponent getComponent() {
-    return myComponent.get();
+    JComponent component = myComponent.get();
+    updateIcon();
+    return component;
   }
 
   @Override
@@ -269,6 +273,7 @@ public final class ToolWindowsWidget implements CustomStatusBarWidget, Disposabl
 
   @Override
   public void dispose() {
+    disposed = true;
     Disposer.dispose(this);
     popup = null;
   }
