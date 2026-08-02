@@ -1,5 +1,5 @@
 <!-- Keep a Changelog guide -> https://keepachangelog.com -->
 
-# Tool-window-bars-toggle Changelog
+# Tool Window Bars Toggle Changelog
 
 ## [Unreleased]

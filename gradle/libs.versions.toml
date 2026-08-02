@@ -1,5 +1,13 @@
 [versions]
 junit = "4.13.2"
+kotlin = "2.4.10"
+changelog = "2.5.0"
+intellijPlatform = "2.18.1"
 
 [libraries]
 junit = { module = "junit:junit", version.ref = "junit" }
+
+[plugins]
+kotlin = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
+changelog = { id = "org.jetbrains.changelog", version.ref = "changelog" }
+intellijPlatform = { id = "org.jetbrains.intellij.platform", version.ref = "intellijPlatform" }
