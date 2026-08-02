@@ -17,9 +17,11 @@ select one to activate it. The icon and tooltip stay in sync when the setting is
 
 ## Screenshots
 
-![The status bar widget and Tool Windows popup](docs/images/widget-placeholder.svg)
+![Tool Window bars visible in the New UI](docs/images/tool-window-bars-visible.png)
 
-![Widget position settings](docs/images/settings-placeholder.svg)
+![The Tool Windows popup opened from the status bar widget](docs/images/tool-windows-popup.png)
+
+![Tool Window bars hidden in the New UI](docs/images/tool-window-bars-hidden.png)
 
 ## Configuration
 

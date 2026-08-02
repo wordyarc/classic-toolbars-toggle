@@ -20,11 +20,14 @@
         The plugin restores only the control. It does not create Tool Windows, replace the side panels,
         or switch the IDE to the classic UI.<br/>
         <br/>
-        <img src="https://raw.githubusercontent.com/WordyArc/classic-toolbars-toggle/master/docs/images/widget-placeholder.svg"
-             alt="The status bar widget and Tool Windows popup" width="640"/><br/>
+        <img src="https://raw.githubusercontent.com/WordyArc/classic-toolbars-toggle/master/docs/images/tool-window-bars-visible.png"
+             alt="Tool Window bars visible in the New UI" width="640"/><br/>
         <br/>
-        <img src="https://raw.githubusercontent.com/WordyArc/classic-toolbars-toggle/master/docs/images/settings-placeholder.svg"
-             alt="Widget position settings" width="640"/>
+        <img src="https://raw.githubusercontent.com/WordyArc/classic-toolbars-toggle/master/docs/images/tool-windows-popup.png"
+             alt="The Tool Windows popup opened from the status bar widget" width="640"/><br/>
+        <br/>
+        <img src="https://raw.githubusercontent.com/WordyArc/classic-toolbars-toggle/master/docs/images/tool-window-bars-hidden.png"
+             alt="Tool Window bars hidden in the New UI" width="640"/>
     ]]></description>
 
     <depends>com.intellij.modules.platform</depends>
