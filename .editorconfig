@@ -13,6 +13,10 @@ tab_width = 4
 [*.md]
 trim_trailing_whitespace = false
 
+[*.java]
+indent_size = 2
+tab_width = 2
+
 [.editorconfig]
 ij_editorconfig_align_group_field_declarations = false
 ij_editorconfig_space_after_colon = false

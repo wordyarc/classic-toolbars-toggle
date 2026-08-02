@@ -87,7 +87,7 @@ class ToolWindowsWidgetIntegrationTest : BasePlatformTestCase() {
             }
 
             assertTrue(uiSettings.hideToolStripes)
-            assertEquals("Show Tool Window Bars", component.toolTipText)
+            assertNull(component.toolTipText)
             assertNotSame(visibleBarsIcon, (component as javax.swing.JLabel).icon)
         } finally {
             Disposer.dispose(widget)

@@ -33,7 +33,6 @@ import com.intellij.util.ui.FocusUtil;
 import com.intellij.util.ui.JBUI;
 import com.intellij.util.ui.TimedDeadzone;
 import com.intellij.util.ui.UIUtil;
-import dev.ashenarx.classic.toolbars.toggle.ClassicToolbarsToggleBundle;
 import org.jetbrains.annotations.NotNull;
 
 import javax.swing.Icon;
@@ -54,11 +53,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * The classic IntelliJ Platform Tool Windows widget, adapted to be loaded from this plugin.
- *
  * @author Konstantin Bulenkov
  */
-public final class ToolWindowsWidget implements IconLikeCustomStatusBarWidget, Disposable, UISettingsListener {
+final class ToolWindowsWidget implements IconLikeCustomStatusBarWidget, Disposable, UISettingsListener {
   private static final Icon TB_SHOWN = IconLoader.getIcon("/icons/tbShown.svg", ToolWindowsWidget.class);
   private static final Icon TB_HIDDEN = IconLoader.getIcon("/icons/tbHidden.svg", ToolWindowsWidget.class);
 
@@ -68,24 +65,23 @@ public final class ToolWindowsWidget implements IconLikeCustomStatusBarWidget, D
   private final String myWidgetId;
   private JBPopup popup;
   private boolean wasExited = false;
-  private volatile boolean disposed = false;
 
-  public ToolWindowsWidget(@NotNull Project project, @NotNull String widgetId) {
+  ToolWindowsWidget(@NotNull Project project, @NotNull String widgetId) {
     myProject = project;
     myWidgetId = widgetId;
 
-    myComponent = LazyInitializer.create(() -> {
-      var result = new JLabel();
-      BaseButtonBehavior behavior = new BaseButtonBehavior(result, TimedDeadzone.NULL, null) {
-        @Override
-        protected void execute(MouseEvent e) {
-          performAction();
-        }
-      };
-      behavior.setupListeners();
-      behavior.setActionTrigger(MouseEvent.MOUSE_PRESSED);
-      return result;
-    });
+  myComponent = LazyInitializer.create(() -> {
+    var result = new JLabel();
+    BaseButtonBehavior behavior = new BaseButtonBehavior(result, TimedDeadzone.NULL, null) {
+      @Override
+      protected void execute(MouseEvent e) {
+        performAction();
+      }
+    };
+    behavior.setupListeners();
+    behavior.setActionTrigger(MouseEvent.MOUSE_PRESSED);
+    return result;
+  });
 
     IdeEventQueue.getInstance().addDispatcher(e -> {
       if (e instanceof MouseEvent) {
@@ -99,6 +95,8 @@ public final class ToolWindowsWidget implements IconLikeCustomStatusBarWidget, D
       updateIcon();
     });
     myAlarm = new Alarm(this);
+
+    updateIcon();
   }
 
   private void dispatchMouseEvent(MouseEvent e) {
@@ -110,6 +108,7 @@ public final class ToolWindowsWidget implements IconLikeCustomStatusBarWidget, D
         mouseMoved(e);
       }
       else if (id == MouseEvent.MOUSE_EXITED) {
+        //mouse exits WND
         mouseExited(e.getLocationOnScreen());
       }
     }
@@ -122,8 +121,7 @@ public final class ToolWindowsWidget implements IconLikeCustomStatusBarWidget, D
     if (new Rectangle(screen.x - 4, screen.y - 2, myComponent.getWidth() + 4, myComponent.getHeight() + 4).contains(p)) {
       mouseEntered();
       wasExited = false;
-    }
-    else {
+    } else {
       if (!wasExited) {
         wasExited = mouseExited(p);
       }
@@ -135,7 +133,7 @@ public final class ToolWindowsWidget implements IconLikeCustomStatusBarWidget, D
     if (popup != null && popup.isVisible()) {
       final Point screen = popup.getLocationOnScreen();
       final Rectangle popupScreenRect = new Rectangle(screen.x, screen.y, popup.getSize().width, popup.getSize().height);
-      if (!popupScreenRect.contains(currentLocationOnScreen)) {
+      if (! popupScreenRect.contains(currentLocationOnScreen)) {
         myAlarm.cancelAllRequests();
         myAlarm.addRequest(() -> {
           if (popup != null && popup.isVisible()) {
@@ -175,8 +173,8 @@ public final class ToolWindowsWidget implements IconLikeCustomStatusBarWidget, D
         final Dimension size = list.getPreferredSize();
         final JComponent c = myComponent.get();
         final Insets padding = UIUtil.getListViewportPadding(false);
-        final RelativePoint point = new RelativePoint(c, new Point(-4, -padding.top - padding.bottom - 4 - size.height +
-                                                                       (SystemInfo.isMac ? 2 : 0)));
+        final RelativePoint point = new RelativePoint(c, new Point(-4, -padding.top - padding.bottom -4 - size.height + (SystemInfo.isMac
+                                                                                                                         ? 2 : 0)));
 
         if (popup != null && popup.isVisible()) {
           return;
@@ -201,12 +199,7 @@ public final class ToolWindowsWidget implements IconLikeCustomStatusBarWidget, D
 
   @Override
   public void uiSettingsChanged(@NotNull UISettings uiSettings) {
-    if (SwingUtilities.isEventDispatchThread()) {
-      updateIcon();
-    }
-    else {
-      ApplicationManager.getApplication().invokeLater(this::updateIcon, ignored -> disposed);
-    }
+    updateIcon();
   }
 
   private void performAction() {
@@ -218,6 +211,7 @@ public final class ToolWindowsWidget implements IconLikeCustomStatusBarWidget, D
 
   private void updateIcon() {
     var myComponent = this.myComponent.get();
+    myComponent.setToolTipText(null);
     if (isActive()) {
       boolean changes = false;
 
@@ -226,16 +220,9 @@ public final class ToolWindowsWidget implements IconLikeCustomStatusBarWidget, D
         changes = true;
       }
 
-      boolean barsHidden = UISettings.getInstance().getHideToolStripes();
-      Icon icon = barsHidden ? TB_SHOWN : TB_HIDDEN;
+      Icon icon = UISettings.getInstance().getHideToolStripes() ? TB_SHOWN : TB_HIDDEN;
       if (icon != myComponent.getIcon()) {
         myComponent.setIcon(icon);
-        changes = true;
-      }
-
-      String tooltip = ClassicToolbarsToggleBundle.message(barsHidden ? "widget.tooltip.show" : "widget.tooltip.hide");
-      if (!tooltip.equals(myComponent.getToolTipText())) {
-        myComponent.setToolTipText(tooltip);
         changes = true;
       }
 
@@ -251,14 +238,12 @@ public final class ToolWindowsWidget implements IconLikeCustomStatusBarWidget, D
   }
 
   private boolean isActive() {
-    return !disposed && !myProject.isDisposed();
+    return !myProject.isDisposed();
   }
 
   @Override
   public JComponent getComponent() {
-    JComponent component = myComponent.get();
-    updateIcon();
-    return component;
+    return myComponent.get();
   }
 
   @Override
@@ -273,7 +258,6 @@ public final class ToolWindowsWidget implements IconLikeCustomStatusBarWidget, D
 
   @Override
   public void dispose() {
-    disposed = true;
     Disposer.dispose(this);
     popup = null;
   }
@@ -307,8 +291,7 @@ public final class ToolWindowsWidget implements IconLikeCustomStatusBarWidget, D
       else {
         myShortcutLabel.setText("");
       }
-      myShortcutLabel.setForeground(isSelected ? UIManager.getColor("MenuItem.acceleratorSelectionForeground")
-                                               : UIManager.getColor("MenuItem.acceleratorForeground"));
+      myShortcutLabel.setForeground(isSelected ? UIManager.getColor("MenuItem.acceleratorSelectionForeground") : UIManager.getColor("MenuItem.acceleratorForeground"));
       return myPanel;
     }
   }
