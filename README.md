@@ -33,7 +33,7 @@ the classic UI.
 
 ## Requirements
 
-- IntelliJ IDEA 2026.2 with the New UI.
+- IntelliJ IDEA 2026.2 or 2026.3 with the New UI.
 
 ## License
 

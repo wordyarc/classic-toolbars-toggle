@@ -2,6 +2,10 @@
 
 The topmost section is published as the plugin's change notes.
 
+## 1.0.1
+
+- Support IntelliJ IDEA 2026.3.
+
 ## 1.0.0
 
 - Initial release.
