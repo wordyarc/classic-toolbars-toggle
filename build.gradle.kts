@@ -40,7 +40,7 @@ tasks.verifyPluginSignature {
 }
 
 tasks.publishPlugin {
-    archiveFile = tasks.signPlugin.flatMap { it.signedArchiveFile }
+    archiveFiles.setFrom(tasks.signPlugin.flatMap { it.signedArchiveFile })
     dependsOn(tasks.verifyPluginSignature)
 }
 
