@@ -48,7 +48,7 @@ intellijPlatform {
     pluginConfiguration {
         ideaVersion {
             sinceBuild = providers.gradleProperty("pluginSinceBuild")
-            untilBuild = providers.gradleProperty("pluginUntilBuild")
+            untilBuild = provider { null }
         }
 
         changeNotes = providers.fileContents(layout.projectDirectory.file("CHANGELOG.md"))

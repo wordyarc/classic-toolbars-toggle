@@ -4,6 +4,8 @@ The topmost section is published as the plugin's change notes.
 
 ## 1.*.*
 
+- Install the plugin in IntelliJ IDEA versions newer than 2026.3 without waiting for a compatibility update.
+
 ## 1.0.1
 
 - Support IntelliJ IDEA 2026.3.
