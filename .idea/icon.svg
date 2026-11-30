@@ -1,0 +1,7 @@
+<!-- Based on the IntelliJ Platform tbHidden icon, licensed under Apache 2.0. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40">
+  <g fill="#6C707E" fill-rule="evenodd">
+    <path d="M10 5h25v25H10V5zm2.5 2.5v20h20v-20h-20z"/>
+    <path d="M7.5 10v22.5H30V35H5V10h2.5z"/>
+  </g>
+</svg>
