@@ -35,6 +35,15 @@ tasks.jar {
     }
 }
 
+tasks.verifyPluginSignature {
+    inputArchiveFile = tasks.signPlugin.flatMap { it.signedArchiveFile }
+}
+
+tasks.publishPlugin {
+    archiveFile = tasks.signPlugin.flatMap { it.signedArchiveFile }
+    dependsOn(tasks.verifyPluginSignature)
+}
+
 intellijPlatform {
     pluginConfiguration {
         ideaVersion {
