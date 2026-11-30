@@ -2,7 +2,7 @@
 junit = "4.13.2"
 kotlin = "2.4.10"
 changelog = "2.5.0"
-intellijPlatform = "2.18.1"
+intellijPlatform = "2.20.1"
 
 [libraries]
 junit = { module = "junit:junit", version.ref = "junit" }
